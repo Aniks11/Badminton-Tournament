@@ -17,7 +17,7 @@ main{max-width:920px;margin:auto;padding:0 18px 36px}.panel{background:rgba(18,2
 .match-list{display:grid;gap:12px}.match-card,.stat-card{border:1px solid var(--line);border-radius:15px;padding:16px;background:#0f1a2a}.match-top,.score-row,.stat-top{display:flex;align-items:center;justify-content:space-between;gap:12px}.match-top{margin-bottom:13px}.match-title{font-weight:800;letter-spacing:.04em;font-size:.8rem}.status-pill{border-radius:999px;padding:4px 9px;background:#26354a;color:var(--muted);font-size:.7rem;font-weight:800}.status-pill.done{background:#123e35;color:var(--green)}.status-pill.next{background:#18345b;color:var(--blue)}
 .score-row{align-items:stretch}.side{flex:1;min-width:0}.side-name{font-weight:700;font-size:.94rem;min-height:26px}.side-sub{color:var(--muted);font-size:.78rem;margin:-3px 0 8px}.vs{align-self:center;color:var(--muted);font-weight:800}
 input[type=number]{width:100%;min-width:0;background:#17263a;border:1px solid #3a506e;color:var(--text);border-radius:10px;padding:12px;font:700 1.1rem 'Space Grotesk',sans-serif;outline:none}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #43d6a022}input:disabled{opacity:.6}
-button{border:0;border-radius:10px;padding:11px 16px;font:700 .9rem 'DM Sans',sans-serif;cursor:pointer;transition:.15s}button:disabled{opacity:.35;cursor:not-allowed}.button-primary{width:100%;margin-top:13px;background:var(--green);color:#09251e}.button-primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.button-quiet{background:#1a2940;color:var(--text);border:1px solid var(--line)}
+button{border:0;border-radius:10px;padding:11px 16px;font:700 .9rem 'DM Sans',sans-serif;cursor:pointer;transition:.15s}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible{outline:3px solid #f4f8ed;outline-offset:4px;box-shadow:0 0 0 6px #c9f36b55}.button-primary{width:100%;margin-top:13px;background:var(--green);color:#09251e}.button-primary:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.button-quiet{background:#1a2940;color:var(--text);border:1px solid var(--line)}
 .hint{font-size:.8rem;margin:14px 0 0}.locked{border:1px dashed #40536c;border-radius:13px;padding:19px;color:var(--muted);font-size:.9rem;background:#0f1a2a}
 .leaderboard{display:grid;gap:10px}.rank-card{display:flex;align-items:center;gap:12px;padding:13px;background:#0f1a2a;border:1px solid var(--line);border-radius:13px}.medal{font-size:1.35rem;width:34px;text-align:center}.rank-main{flex:1;min-width:0}.rank-main strong{display:block}.rank-main small,.muted{color:var(--muted)}.rank-score{text-align:right}.rank-score strong{display:block;font-size:1.15rem}.rank-score small{color:var(--muted);font-size:.7rem}
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.mini-stat{background:#17263a;border-radius:10px;padding:9px}.mini-stat b{display:block;font-family:'Space Grotesk';font-size:1rem}.mini-stat span{color:var(--muted);font-size:.68rem}
@@ -25,14 +25,111 @@ button{border:0;border-radius:10px;padding:11px 16px;font:700 .9rem 'DM Sans',sa
 .series-score{display:flex;justify-content:space-between;gap:12px;background:#17263a;border-radius:13px;padding:14px;margin-bottom:13px;align-items:center}.series-score strong{font-size:1.4rem}.game-card{background:#0f1a2a;border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:11px}.game-card h3{margin:0 0 11px;font-size:.9rem}.champion{text-align:center;background:linear-gradient(135deg,#203d39,#17263a);border:1px solid #317b65;border-radius:16px;padding:22px;margin-top:15px}.champion .cup{font-size:2.5rem}.champion h2{color:var(--gold);margin:5px 0}
 .report-table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-size:.84rem}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em}.report-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.stat-card h3{margin:0}.stat-card .tag{color:var(--green);font-size:.7rem;font-weight:800}.stat-card .stats-grid{grid-template-columns:repeat(2,1fr)}
 .footer-actions{text-align:center;padding:10px 0 20px}footer{text-align:center;color:#657991;font-size:.68rem;letter-spacing:.15em;padding:0 15px 28px}
+
+
+/* Badminton-inspired setup screen and responsive polish */
+.setup-screen{min-height:100svh;display:grid;place-items:center;padding:22px;background:
+ radial-gradient(ellipse at 50% 0%,#214a56 0,#12283a 38%,#08111e 78%)}
+.setup-card{width:min(100%,600px);padding:clamp(24px,5vw,42px);background:linear-gradient(155deg,#152b3d,#0d1b2b 75%);border:1px solid #34536a;border-radius:26px;box-shadow:0 24px 70px #0006;position:relative;overflow:hidden}
+.setup-card:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#c9f36b,#43d6a0,#77a9ff)}
+.setup-mark{font-size:2.8rem;margin-bottom:10px}.setup-card h1{font-size:clamp(2rem,7vw,3.4rem)}.setup-card h1 span{display:block;color:#c9f36b}
+.setup-intro{color:var(--muted);margin:12px 0 25px}.name-fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.name-fields label{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:#b5c6d8}
+.name-fields input{display:block;margin-top:7px;width:100%;font:600 1rem 'DM Sans',sans-serif;padding:14px;background:#091624;border:1px solid #34506a;border-radius:12px;color:var(--text)}
+.name-fields input::placeholder{color:#6e8196;font-weight:400}.name-error{min-height:22px;color:#ff9a9a;font-size:.85rem;font-weight:700;margin:12px 0 0}
+.setup-continue{display:flex;align-items:center;justify-content:space-between;font-size:1rem;padding:15px 18px;margin-top:8px;background:#c9f36b;color:#15251b}
+.setup-continue span{font-size:1.3rem}.setup-footnote{text-align:center;color:#7f95aa;font-size:.72rem;margin:18px 0 0}
+.hero{position:relative}.hero:after{content:"";display:block;width:min(500px,80%);height:2px;margin:26px auto 0;background:linear-gradient(90deg,transparent,#c9f36b,transparent)}
+.button-primary{background:#c9f36b;color:#15251b}
+.number{background:#25424c;color:#c9f36b}
+@media(max-width:480px){.name-fields{grid-template-columns:1fr}.setup-card{border-radius:20px}.setup-mark{font-size:2.2rem}.setup-intro{font-size:.92rem}.progress{gap:6px}.progress-card{padding:10px 5px}}
+
 @media(max-width:600px){.hero{padding-top:35px}.panel{padding:16px;border-radius:16px}.final-teams{grid-template-columns:1fr}.report-grid{grid-template-columns:1fr}.side-name{font-size:.82rem}.series-score{gap:7px}.series-score strong{font-size:1.2rem}}
+
+/* Refined badminton-court visual theme */
+:root{
+ --bg:#071a17;--panel:#102720;--panel2:#18382c;--line:#315344;
+ --text:#f4f8ed;--muted:#a9c1b1;--green:#c9f36b;--blue:#7dd7ed;--gold:#ffe08a
+}
+body{
+ background:
+  radial-gradient(ellipse at 50% -12%,#315b3c 0,#163728 33%,#071a17 75%),
+  var(--bg);
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;
+ background-image:linear-gradient(#b8efc7 1px,transparent 1px),linear-gradient(90deg,#b8efc7 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent 75%);
+}
+.hero{padding-top:42px}
+.hero h1 span{color:var(--green)}
+.hero .eyebrow{color:#d4f58b}
+.hero:after{height:3px;background:linear-gradient(90deg,transparent,#c9f36b 20%,#f4f8ed 50%,#c9f36b 80%,transparent)}
+.progress-card{background:#18382ccc;border-color:#3b624d}
+.progress-card strong{color:#d4f58b}
+.panel{background:linear-gradient(145deg,#143126f5,#0d211bf5);border-color:#315344;box-shadow:0 15px 45px #0004}
+.number{background:#254c39;color:#d4f58b;border-radius:8px}
+.match-card,.stat-card,.rank-card,.game-card{background:#0b211a;border-color:#315344}
+.status-pill{background:#254032;color:#b8cbbd}
+.status-pill.done{background:#1c4b31;color:#d4f58b}
+.status-pill.next{background:#173e4b;color:#7dd7ed}
+input[type=number]{background:#081a15;border-color:#3d654e}
+input:focus{border-color:#c9f36b;box-shadow:0 0 0 3px #c9f36b22}
+.button-primary{background:linear-gradient(135deg,#d8fa88,#b7e85a);color:#17301f;box-shadow:0 5px 0 #739b35}
+.button-primary:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-1px)}
+.button-quiet{background:#1b3b2d;border-color:#315344}
+.final-teams,.series-score,.mini-stat{background:#173528;border-color:#315344}
+.team-label{color:#d4f58b}.team-label.blue{color:#7dd7ed}
+.champion{background:linear-gradient(135deg,#274a31,#142c22);border-color:#719b49}
+.champion h2{color:#d8fa88}
+.setup-screen{background:
+ radial-gradient(ellipse at 50% 0%,#3c6942 0,#173a2b 35%,#071a17 80%)}
+.setup-card{background:linear-gradient(155deg,#1b3b2c,#0c2119 78%);border-color:#52734f}
+.setup-card:before{background:linear-gradient(90deg,#c9f36b,#efffc5,#7dd7ed,#c9f36b)}
+.setup-card h1 span{color:#d8fa88}
+.setup-mark{display:inline-grid;place-items:center;width:72px;height:72px;border:1px solid #63845a;border-radius:18px;background:#254a34;font-size:2.5rem;box-shadow:inset 0 0 0 5px #1a3827}
+.name-fields label{color:#c4d8c7}
+.name-fields input{background:#081a15;border-color:#3d654e}
+.name-fields input:focus{border-color:#c9f36b}
+.setup-continue{background:linear-gradient(135deg,#d8fa88,#b7e85a);color:#17301f;box-shadow:0 5px 0 #739b35}
+.setup-footnote{color:#9bb8a4}
+
+.section-heading{position:relative}
+.section-heading:after{content:"";height:2px;flex:1;align-self:center;background:linear-gradient(90deg,#426c4c,transparent);margin-left:3px}
+.match-title{color:#d4f58b}
+.rank-card:first-child{border-color:#759b4c;background:linear-gradient(90deg,#24472d,#0b211a)}
+.footer-actions button{border-color:#426c4c}
+@media(max-width:600px){
+ .hero{padding-top:30px}
+ .section-heading:after{display:none}
+}
+
 </style>
 </head>
 <body>
+<section id="setupPage" class="setup-screen">
+  <div class="setup-card">
+    <div class="setup-mark">🏸</div>
+    <div class="eyebrow">TOURNAMENT SETUP</div>
+    <h1>Four-Man <span>Badminton Championship</span></h1>
+    <p class="setup-intro">Enter the four players’ names to create your tournament scoreboard.</p>
+    <div class="name-fields">
+      <label>PLAYER 1<input id="name1" type="text" maxlength="24" autocomplete="off" placeholder="Enter player name"></label>
+      <label>PLAYER 2<input id="name2" type="text" maxlength="24" autocomplete="off" placeholder="Enter player name"></label>
+      <label>PLAYER 3<input id="name3" type="text" maxlength="24" autocomplete="off" placeholder="Enter player name"></label>
+      <label>PLAYER 4<input id="name4" type="text" maxlength="24" autocomplete="off" placeholder="Enter player name"></label>
+    </div>
+    <p id="nameError" class="name-error" role="alert"></p>
+    <button id="continueButton" class="button-primary setup-continue" type="button">🏸 Continue to tournament <span>→</span></button>
+    <p class="setup-footnote">4 unique names required · Doubles format · Live scoring</p>
+  </div>
+</section>
+<div id="tournamentPage" class="hidden">
 <header class="hero">
   <div class="eyebrow">TOURNAMENT CONTROL CENTRE</div>
   <h1>🏸 Four-Man<br><span>Badminton Championship</span></h1>
-  <p>Achyut · Srikrishna · Anirudh · Krishna</p>
+  <p id="playerNames">Your tournament players</p>
   <div class="progress">
     <div class="progress-card"><strong id="qualifierProgress">0/3</strong><span>Qualifiers</span></div>
     <div class="progress-card"><strong id="finalProgress">0/3</strong><span>Final games</span></div>
@@ -46,22 +143,23 @@ button{border:0;border-radius:10px;padding:11px 16px;font:700 .9rem 'DM Sans',sa
 <section class="panel"><div class="section-heading"><span class="number">04</span><div><h2>Final tournament statistics</h2><p>Champion, runner-up and complete statistics for every player.</p></div></div><div id="finalReport" class="locked">📊 The full report will appear here after the Grand Final.</div></section>
 <div class="footer-actions"><button id="resetButton" class="button-quiet" type="button">↻ Reset entire tournament</button></div>
 </main><footer>FOUR-MAN CHAMPIONSHIP · OFFICIAL SCOREBOARD</footer>
+</div>
 <script>
-const players=["Achyut","Srikrishna","Anirudh","Krishna"];
-const matches=[{a:["Srikrishna","Anirudh"],b:["Krishna","Achyut"]},{a:["Srikrishna","Krishna"],b:["Anirudh","Achyut"]},{a:["Srikrishna","Achyut"],b:["Anirudh","Krishna"]}];
+let players=[];
+let matches=[];
 let qs=matches.map(()=>["",""]),qd=[false,false,false],fs=[["",""],["",""],["",""]],fd=[false,false,false];
 const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const valid=s=>s.every(v=>String(v).trim()!==""&&Number.isInteger(Number(v))&&Number(v)>=0)&&Number(s[0])!==Number(s[1]);
 function standings(){return players.map(player=>{let wins=0,losses=0,scored=0,conceded=0;matches.forEach((m,i)=>{if(!qd[i])return;let a=+qs[i][0],b=+qs[i][1],own=m.a.includes(player)?a:b,opp=m.a.includes(player)?b:a;scored+=own;conceded+=opp;if(own>opp)wins++;else losses++;});return{player,wins,losses,scored,conceded,diff:scored-conceded,points:wins*3};}).sort((a,b)=>b.wins-a.wins||b.diff-a.diff||b.scored-a.scored||players.indexOf(a.player)-players.indexOf(b.player))}
 function finalInfo(){let s=standings(),A=[s[0].player,s[3].player],B=[s[1].player,s[2].player],wa=fd.filter((v,i)=>v&&+fs[i][0]>+fs[i][1]).length,wb=fd.filter((v,i)=>v&&+fs[i][1]>+fs[i][0]).length;return{A,B,wa,wb,winner:wa>=2?A:wb>=2?B:null}}
-function renderQ(){let next=qd.indexOf(false);$("qualifierMatches").innerHTML=matches.map((m,i)=>{let locked=!qd[i]&&i!==next,status=qd[i]?'<span class="status-pill done">RECORDED ✓</span>':i===next?'<span class="status-pill next">UP NEXT</span>':'<span class="status-pill">WAITING</span>';return `<article class="match-card"><div class="match-top"><span class="match-title">MATCH ${i+1}</span>${status}</div><div class="score-row"><div class="side"><div class="side-name">${m.a[0]}</div><div class="side-sub">+ ${m.a[1]}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(qs[i][0])}" ${qd[i]||locked?"disabled":""} data-q="${i}" data-side="0"></div><div class="vs">VS</div><div class="side"><div class="side-name">${m.b[0]}</div><div class="side-sub">+ ${m.b[1]}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(qs[i][1])}" ${qd[i]||locked?"disabled":""} data-q="${i}" data-side="1"></div></div>${qd[i]?`<p class="hint">Final score: <b>${qs[i][0]} – ${qs[i][1]}</b></p>`:i===next?`<button class="button-primary" data-cq="${i}" ${valid(qs[i])?"":"disabled"}>Confirm match result</button>`:""}</article>`}).join("");
+function renderQ(){let next=qd.indexOf(false);$("qualifierMatches").innerHTML=matches.map((m,i)=>{let locked=!qd[i]&&i!==next,status=qd[i]?'<span class="status-pill done">RECORDED ✓</span>':i===next?'<span class="status-pill next">UP NEXT</span>':'<span class="status-pill">WAITING</span>';return `<article class="match-card"><div class="match-top"><span class="match-title">MATCH ${i+1}</span>${status}</div><div class="score-row"><div class="side"><div class="side-name">${m.a[0]}</div><div class="side-sub">+ ${m.a[1]}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(qs[i][0])}" ${qd[i]||locked?"disabled":""} data-q="${i}" data-side="0"></div><div class="vs">VS</div><div class="side"><div class="side-name">${m.b[0]}</div><div class="side-sub">+ ${m.b[1]}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(qs[i][1])}" ${qd[i]||locked?"disabled":""} data-q="${i}" data-side="1"></div></div>${qd[i]?`<p class="hint">Final score: <b>${qs[i][0]} – ${qs[i][1]}</b></p>`:i===next?`<button class="button-primary" data-cq="${i}" ${valid(qs[i])?"":"disabled"}>🏸 Confirm match result</button>`:""}</article>`}).join("");
 $("qualifierMatches").querySelectorAll("[data-q]").forEach(el=>el.addEventListener("input",e=>{let i=+e.target.dataset.q,side=+e.target.dataset.side;qs[i][side]=e.target.value;let b=$("qualifierMatches").querySelector(`[data-cq="${i}"]`);if(b)b.disabled=!valid(qs[i])}));
 $("qualifierMatches").querySelectorAll("[data-cq]").forEach(b=>b.addEventListener("click",()=>{let i=+b.dataset.cq;if(valid(qs[i])){qd[i]=true;render()}}))}
 function renderLeaderboard(){if(!qd.every(Boolean)){$("leaderboard").className="locked";$("leaderboard").textContent=`🔒 Complete all three qualifying matches to reveal the leaderboard. ${qd.filter(Boolean).length}/3 recorded.`;$("finalTeams").classList.add("hidden");return}
 let s=standings();$("leaderboard").className="leaderboard";$("leaderboard").innerHTML=s.map((p,i)=>`<article class="rank-card"><div class="medal">${["🥇","🥈","🥉","4️⃣"][i]}</div><div class="rank-main"><strong>${p.player}</strong><small>${p.wins} wins · ${p.losses} losses · ${p.points} win points</small></div><div class="rank-score"><strong>${p.diff>0?"+":""}${p.diff}</strong><small>Point difference</small></div></article><div class="${i===3?"hidden":"stats-grid"}"><div class="mini-stat"><b>${p.scored}</b><span>Points scored</span></div><div class="mini-stat"><b>${p.conceded}</b><span>Points conceded</span></div><div class="mini-stat"><b>${p.diff>0?"+":""}${p.diff}</b><span>Difference</span></div></div>`).join("");
 let A=[s[0].player,s[3].player],B=[s[1].player,s[2].player];$("finalTeams").classList.remove("hidden");$("finalTeams").innerHTML=`<div><div class="team-label">TEAM A · RANK 1 + 4</div><div class="team-names">${A.join(" + ")}</div></div><div class="vs-large">VS</div><div><div class="team-label blue">TEAM B · RANK 2 + 3</div><div class="team-names">${B.join(" + ")}</div></div>`}
 function renderFinal(){if(!qd.every(Boolean)){$("finalScoreboard").className="locked";$("finalScoreboard").textContent="🔒 Complete the qualifying round to unlock the Grand Final.";return}
-let {A,B,wa,wb,winner}=finalInfo(),next=fd.indexOf(false);$("finalScoreboard").className="";$("finalScoreboard").innerHTML=`<div class="series-score"><div><b>${A.join(" + ")}</b><br><span class="muted">Team A</span></div><strong>${wa}</strong><span class="muted">–</span><strong>${wb}</strong><div style="text-align:right"><b>${B.join(" + ")}</b><br><span class="muted">Team B</span></div></div>${[0,1,2].map(i=>{let active=!winner&&i===next,status=fd[i]?'<span class="status-pill done">COMPLETED ✓</span>':active?'<span class="status-pill next">PLAY NOW</span>':'<span class="status-pill">WAITING</span>';return `<article class="game-card"><div class="match-top"><h3>GAME ${i+1}</h3>${status}</div><div class="score-row"><div class="side"><div class="side-name">Team A</div><div class="side-sub">${A.join(" + ")}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(fs[i][0])}" ${fd[i]||!active?"disabled":""} data-f="${i}" data-side="0"></div><div class="vs">VS</div><div class="side"><div class="side-name">Team B</div><div class="side-sub">${B.join(" + ")}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(fs[i][1])}" ${fd[i]||!active?"disabled":""} data-f="${i}" data-side="1"></div></div>${fd[i]?`<p class="hint">${+fs[i][0]>+fs[i][1]?"Team A":"Team B"} won · ${fs[i][0]} – ${fs[i][1]}</p>`:active?`<button class="button-primary" data-cf="${i}" ${valid(fs[i])?"":"disabled"}>Confirm game ${i+1}</button>`:""}</article>`}).join("")}${winner?`<div class="champion"><div class="cup">🏆</div><div class="eyebrow">GRAND FINAL CHAMPIONS</div><h2>${winner.join(" + ")}</h2><p>${wa} – ${wb} games · Congratulations!</p></div>`:`<p class="hint">First team to win two games becomes champion.</p>`}`;
+let {A,B,wa,wb,winner}=finalInfo(),next=fd.indexOf(false);$("finalScoreboard").className="";$("finalScoreboard").innerHTML=`<div class="series-score"><div><b>${A.join(" + ")}</b><br><span class="muted">Team A</span></div><strong>${wa}</strong><span class="muted">–</span><strong>${wb}</strong><div style="text-align:right"><b>${B.join(" + ")}</b><br><span class="muted">Team B</span></div></div>${[0,1,2].map(i=>{let active=!winner&&i===next,status=fd[i]?'<span class="status-pill done">COMPLETED ✓</span>':active?'<span class="status-pill next">PLAY NOW</span>':'<span class="status-pill">WAITING</span>';return `<article class="game-card"><div class="match-top"><h3>GAME ${i+1}</h3>${status}</div><div class="score-row"><div class="side"><div class="side-name">Team A</div><div class="side-sub">${A.join(" + ")}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(fs[i][0])}" ${fd[i]||!active?"disabled":""} data-f="${i}" data-side="0"></div><div class="vs">VS</div><div class="side"><div class="side-name">Team B</div><div class="side-sub">${B.join(" + ")}</div><input type="number" min="0" step="1" placeholder="Score" value="${esc(fs[i][1])}" ${fd[i]||!active?"disabled":""} data-f="${i}" data-side="1"></div></div>${fd[i]?`<p class="hint">${+fs[i][0]>+fs[i][1]?"Team A":"Team B"} won · ${fs[i][0]} – ${fs[i][1]}</p>`:active?`<button class="button-primary" data-cf="${i}" ${valid(fs[i])?"":"disabled"}>🏸 Confirm game ${i+1}</button>`:""}</article>`}).join("")}${winner?`<div class="champion"><div class="cup">🏆</div><div class="eyebrow">GRAND FINAL CHAMPIONS</div><h2>${winner.join(" + ")}</h2><p>${wa} – ${wb} games · Congratulations!</p></div>`:`<p class="hint">First team to win two games becomes champion.</p>`}`;
 $("finalScoreboard").querySelectorAll("[data-f]").forEach(el=>el.addEventListener("input",e=>{let i=+e.target.dataset.f,side=+e.target.dataset.side;fs[i][side]=e.target.value;let b=$("finalScoreboard").querySelector(`[data-cf="${i}"]`);if(b)b.disabled=!valid(fs[i])}));
 $("finalScoreboard").querySelectorAll("[data-cf]").forEach(b=>b.addEventListener("click",()=>{let i=+b.dataset.cf;if(valid(fs[i])){fd[i]=true;render()}}))}
 function renderReport(){if(!qd.every(Boolean)||!finalInfo().winner){$("finalReport").className="locked";$("finalReport").textContent="📊 The full report will appear here after the Grand Final.";return}
@@ -69,6 +167,26 @@ let {A,B,winner,wa,wb}=finalInfo(),data=standings().map(s=>{let finalScored=0,fi
 $("finalReport").className="";$("finalReport").innerHTML=`<div class="champion"><div class="cup">🏆</div><div class="eyebrow">TOURNAMENT CHAMPIONS</div><h2>${winner.join(" + ")}</h2><p>Grand Final series: ${wa} – ${wb}</p></div><h3 style="margin:22px 0 9px">Individual final statistics</h3><div class="report-table-wrap"><table><thead><tr><th>Player</th><th>Qual. W–L</th><th>Final</th><th>Qual. diff.</th><th>Total scored</th><th>Total conceded</th><th>Overall diff.</th></tr></thead><tbody>${data.map(s=>`<tr><td><b>${s.player}</b></td><td>${s.wins}–${s.losses}</td><td>${s.result}</td><td>${s.diff>0?"+":""}${s.diff}</td><td>${s.totalScored}</td><td>${s.totalConceded}</td><td>${s.overallDiff>0?"+":""}${s.overallDiff}</td></tr>`).join("")}</tbody></table></div><div class="report-grid">${data.map(s=>`<article class="stat-card"><div class="stat-top"><h3>${s.player}</h3><span class="tag">${s.result.toUpperCase()}</span></div><div class="stats-grid"><div class="mini-stat"><b>${s.wins}–${s.losses}</b><span>Qualifying W–L</span></div><div class="mini-stat"><b>${s.points}</b><span>Win points</span></div><div class="mini-stat"><b>${s.scored}</b><span>Qualifying scored</span></div><div class="mini-stat"><b>${s.conceded}</b><span>Qualifying conceded</span></div><div class="mini-stat"><b>${s.finalScored}</b><span>Final scored</span></div><div class="mini-stat"><b>${s.finalConceded}</b><span>Final conceded</span></div><div class="mini-stat"><b>${s.totalScored}</b><span>Total scored</span></div><div class="mini-stat"><b>${s.overallDiff>0?"+":""}${s.overallDiff}</b><span>Overall difference</span></div></div></article>`).join("")}</div>`}
 function render(){$("qualifierProgress").textContent=`${qd.filter(Boolean).length}/3`;$("finalProgress").textContent=`${fd.filter(Boolean).length}/3`;$("status").textContent=qd.every(Boolean)?(finalInfo().winner?"🏆":"FINAL"):"LIVE";renderQ();renderLeaderboard();renderFinal();renderReport()}
 $("resetButton").addEventListener("click",()=>{if(!confirm("Reset all scores and start a new tournament?"))return;qs=matches.map(()=>["",""]);qd=[false,false,false];fs=[["",""],["",""],["",""]];fd=[false,false,false];render()});
-render();
+$("continueButton").addEventListener("click",()=>{
+  const entered=[1,2,3,4].map(i=>$("name"+i).value.trim());
+  const error=$("nameError");
+  if(entered.some(n=>!n)){error.textContent="Please enter all four player names.";return}
+  const normalized=entered.map(n=>n.toLocaleLowerCase());
+  if(new Set(normalized).size!==4){error.textContent="Two or more names are the same. Please enter four different names.";return}
+  players=entered;
+  matches=[
+    {a:[players[1],players[2]],b:[players[3],players[0]]},
+    {a:[players[1],players[3]],b:[players[2],players[0]]},
+    {a:[players[1],players[0]],b:[players[2],players[3]]}
+  ];
+  qs=matches.map(()=>["",""]);qd=[false,false,false];
+  fs=[["",""],["",""],["",""]];fd=[false,false,false];
+  $("setupPage").classList.add("hidden");
+  $("tournamentPage").classList.remove("hidden");
+  $("nameError").textContent="";
+  $("playerNames").textContent=players.join(" · ");
+  render();
+});
+$("name1").focus();
 </script>
 </body></html>
